@@ -204,10 +204,6 @@ export function applyConfigEnvironmentVariables(): void {
 function applyPersistedCustomApiEndpointEnv(): void {
   const currentProvider = readCurrentCustomApiProvider()
 
-  delete process.env.ANTHROPIC_BASE_URL
-  delete process.env.DOGE_API_KEY
-  delete process.env.ANTHROPIC_MODEL
-
   if (currentProvider?.baseURL) {
     process.env.ANTHROPIC_BASE_URL = currentProvider.baseURL
   }
